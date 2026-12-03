@@ -8,10 +8,12 @@ import com.sss.monikaapps.common.constanta.HomeFeatureConstant.FEATURE_ACTIVITIE
 import com.sss.monikaapps.common.constanta.HomeFeatureConstant.FEATURE_DOWNLOAD
 import com.sss.monikaapps.common.constanta.HomeFeatureConstant.FEATURE_EXPENSES
 import com.sss.monikaapps.common.constanta.HomeFeatureConstant.FEATURE_INVOICE
+import com.sss.monikaapps.common.constanta.HomeFeatureConstant.FEATURE_MARKET_MAP
 import com.sss.monikaapps.common.constanta.HomeFeatureConstant.FEATURE_MASTER_DATA
 import com.sss.monikaapps.common.constanta.HomeFeatureConstant.FEATURE_SETTING
 import com.sss.monikaapps.common.constanta.HomeFeatureConstant.FEATURE_UPDATE_DATA
 import com.sss.monikaapps.common.constanta.HomeFeatureConstant.FEATURE_VISIT
+import com.sss.monikaapps.common.constanta.Role
 import com.sss.monikaapps.common.data.StatusNetwork
 import com.sss.monikaapps.common.formatter.FormatterDate.formatDateToIndoDisplay
 import com.sss.monikaapps.common.formatter.FormatterDate.getCurrentDate
@@ -32,7 +34,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -114,6 +115,7 @@ class HomeViewModel(
     ): List<HomeMenuItem> {
 
         val items = mutableListOf<HomeMenuItem>()
+        val idRole = sessionManager.getDataUser().idRole?.toIntOrNull() ?: 0
 
         items.add(
             HomeMenuItem(
@@ -184,6 +186,17 @@ class HomeViewModel(
             )
         )
 
+        if (idRole in Role.MARKET_MAP_ALLOWED) {
+            items.add(
+                HomeMenuItem(
+                    FEATURE_MARKET_MAP,
+                    app.getString(R.string.text_feature_market_map),
+                    app.getString(R.string.text_desc_feature_market_map),
+                    R.drawable.icon_market_map
+                )
+            )
+        }
+
         items.add(
             HomeMenuItem(
                 FEATURE_SETTING,
@@ -192,6 +205,8 @@ class HomeViewModel(
                 R.drawable.icon_setting
             )
         )
+
+
         return items
     }
 
@@ -209,6 +224,11 @@ class HomeViewModel(
 
                 FEATURE_UPDATE_DATA -> {
                     _navEvent.send(HomeNavEvent.Navigate(RouteDestination.HomeToUpdateData))
+                    return@launch
+                }
+
+                FEATURE_MARKET_MAP -> {
+                    _navEvent.send(HomeNavEvent.Navigate(RouteDestination.HomeToMap))
                     return@launch
                 }
 
@@ -248,9 +268,7 @@ class HomeViewModel(
             // 2. Global validation (WAJIB duluan)
             val currentDate = getCurrentDate()
 
-            val lastDownloadDate = lastDownloadDateFlow
-                .filter { it.isNotEmpty() }
-                .first()
+            val lastDownloadDate = lastDownloadDateFlow.first { it.isNotEmpty() }
 
             val pending = checkPendingDataDownloadUseCase().data ?: 0
 

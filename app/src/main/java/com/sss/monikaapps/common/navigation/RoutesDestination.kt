@@ -13,6 +13,7 @@ sealed class RouteDestination {
     data object HomeToInvoice : RouteDestination()
     data object HomeToSetting : RouteDestination()
     data object HomeToUpdateData : RouteDestination()
+    data object HomeToMap : RouteDestination()
 
     data object ConnectionToLogin : RouteDestination()
 

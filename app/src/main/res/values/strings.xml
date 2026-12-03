@@ -96,5 +96,10 @@
     <string name="text_location_not_found">Lokasi tidak ditemukan</string>
     <string name="text_permission_not_found">Izin lokasi belum diberikan</string>
     <string name="text_error_get_location">Gagal mengambil lokasi</string>
+    <string name="text_feature_market_map">Denah Pasar</string>
+    <string name="text_desc_feature_market_map">"Melihat atau download denah pasar "</string>
+    <string name="list_map_market">Denah Pasar</string>
+    <string name="text_status_payment">Status Pembayaran</string>
+    <string name="text_status_verification">Verifikasi Data Nota</string>
 
 </resources>

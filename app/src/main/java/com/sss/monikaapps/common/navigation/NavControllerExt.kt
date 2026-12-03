@@ -34,6 +34,10 @@ fun NavController.navigateToDestination(
             navigate(Routes.UPDATE_DATA) { launchSingleTop = true }
         }
 
+        RouteDestination.HomeToMap -> {
+            navigate(Routes.MAP) { launchSingleTop = true }
+        }
+
         RouteDestination.HomeToMaster -> {
             navigate(Routes.MASTER_DATA) { launchSingleTop = true }
         }

@@ -121,6 +121,9 @@ class InvoiceLocalDataSourceImpl(private val dao: InvoiceDao, private val bankDa
         dateReceipt: String,
         paymentMethod: String,
         idCoa: String,
+        statusVerification: Int,
+        reasonIdVerification: Int,
+        descReasonVerification: String,
     ): Int {
         // get data customer
         val customer = dao.observeCustomerInvoiceByCustomerId(customerId).first()
@@ -134,7 +137,7 @@ class InvoiceLocalDataSourceImpl(private val dao: InvoiceDao, private val bankDa
         return dao.paidInvoice(
             nota, customerId, moneyPaid, status, reasonId, descReason,
             getCurrentDateTime(), gpsLat, gpsLng, distanceDifference, dateReceipt,
-            paymentMethod, idCoa
+            paymentMethod, idCoa, statusVerification, reasonIdVerification, descReasonVerification
         )
     }
 
@@ -170,9 +173,11 @@ class InvoiceLocalDataSourceImpl(private val dao: InvoiceDao, private val bankDa
     override suspend fun getCustomerIdInInvoiceTable(): List<String> =
         dao.getCustomerIdInInvoiceTable()
 
-    override suspend fun getNomorNotaInInvoiceTable(): List<String> =dao.getNomorNotaInInvoiceTable()
+    override suspend fun getNomorNotaInInvoiceTable(): List<String> =
+        dao.getNomorNotaInInvoiceTable()
 
     override fun getBankReceipt(): Flow<List<BankReceiptEntity>> = bankDao.observerBankReceipt()
-    override suspend fun getBankNameById(idBank: String):String = bankDao.observerBankNameById(idBank)
+    override suspend fun getBankNameById(idBank: String): String =
+        bankDao.observerBankNameById(idBank)
 
 }

@@ -6,3 +6,4 @@ object PaymentStatusConst {
     const val STATUS_RECEIPT = 3
     const val STATUS_BG_CHECK = 4
 }
+

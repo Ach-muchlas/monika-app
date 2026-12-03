@@ -95,6 +95,12 @@ import com.sss.monikaapps.feature.login.domain.repository.AuthRepository
 import com.sss.monikaapps.feature.login.domain.repository.AuthRepositoryImpl
 import com.sss.monikaapps.feature.login.domain.usecase.LoginUseCase
 import com.sss.monikaapps.feature.login.presentation.AuthViewModel
+import com.sss.monikaapps.feature.market_map.data.remote.MarketMapRemoteSource
+import com.sss.monikaapps.feature.market_map.domain.repository.MarketMapRepository
+import com.sss.monikaapps.feature.market_map.domain.repository.MarketMapRepositoryImpl
+import com.sss.monikaapps.feature.market_map.domain.usecase.AddMarketMapCommentUseCase
+import com.sss.monikaapps.feature.market_map.domain.usecase.FetchMarketMapUseCase
+import com.sss.monikaapps.feature.market_map.presentation.MarketMapViewModel
 import com.sss.monikaapps.feature.mastering.data.remote.MasteringRemoteSource
 import com.sss.monikaapps.feature.mastering.data.remote.MasteringRemoteSourceImpl
 import com.sss.monikaapps.feature.mastering.domain.repository.MasteringRepository
@@ -172,7 +178,7 @@ object AppModule {
         single<ExpensesRepository> { ExpensesRepositoryImpl(get()) }
         single<MasteringRepository> { MasteringRepositoryImpl(get()) }
         single<DownloadRepository> {
-            DownloadRepositoryImpl(androidContext(), get(), get(), get(), get(),get())
+            DownloadRepositoryImpl(androidContext(), get(), get(), get(), get(), get())
         }
         single<VisitRepository> { VisitRepositoryImpl(get(), get()) }
         single<ConnectionRepository> { ConnectionRepositoryImpl(get(), get()) }
@@ -184,6 +190,7 @@ object AppModule {
         single<PhotoRepository> { PhotoRepositoryImpl(get()) }
         single<LocationRepository> { LocationRepositoryImpl(get()) }
         single<DeviceInfoRepository> { DeviceInfoRepositoryImpl(androidContext()) }
+        single<MarketMapRepository> { MarketMapRepositoryImpl(get()) }
     }
 
     val network = module {
@@ -209,6 +216,7 @@ object AppModule {
         single<ConnectionRemoteDataSource> { ConnectionRemoteDataSourceImpl(get()) }
         single<VersionRemoteDataSource> { VersionRemoteDataSourceImpl(get()) }
         single<BackupRemoteDataSource> { BackupRemoteDataSourceImpl(get()) }
+        single { MarketMapRemoteSource(get()) }
     }
 
     val useCase = module {
@@ -258,6 +266,8 @@ object AppModule {
         single { CountDataNotSyncUseCase(get()) }
         single { UpdateDataInvoiceUseCase(get()) }
         single { FetchBankReceiptUseCase(get()) }
+        single { FetchMarketMapUseCase(get()) }
+        single { AddMarketMapCommentUseCase(get()) }
     }
 
     val viewModelModule = module {
@@ -278,11 +288,12 @@ object AppModule {
         viewModel { DeviceViewModel(get(), get(), get()) }
         viewModel { ResultDownloadViewModel(get(), get()) }
         viewModel { VersionViewModel() }
-        viewModel { InvoiceListViewModel(get(), get(), get()) }
+        viewModel { InvoiceListViewModel(get(), get()) }
         viewModel { DetailInvoiceViewModel(get(), get()) }
         viewModel { PaymentInvoiceViewModel(get(), get(), get(), get(), get()) }
         viewModel { GeneratePdfViewModel(get(), get(), get()) }
         viewModel { UpdateDataViewModel(get()) }
         viewModel { UpdateDataInvoiceViewModel(get(), get()) }
+        viewModel { MarketMapViewModel(get(), get()) }
     }
 }

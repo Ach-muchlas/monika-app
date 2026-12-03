@@ -31,6 +31,7 @@ object Routes {
     const val RESULT_DOWNLOAD = "result_download"
     const val MASTER_DATA = "master_data"
     const val UPDATE_DATA = "update_data"
+    const val MAP = "market_map"
     const val UPDATE_DATA_INVOICE = "update_data_invoice"
 
     const val INVOICE = "invoice"

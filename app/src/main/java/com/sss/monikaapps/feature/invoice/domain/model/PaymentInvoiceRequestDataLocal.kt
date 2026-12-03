@@ -25,4 +25,7 @@ data class PaymentInvoiceRequestDataLocal(
     val dateReceipt: String,
     val paymentMethod: String,
     val idCoa: String,
+    val statusVerification: Int,
+    val idReasonVerification: Int,
+    val descReasonVerification: String,
 )

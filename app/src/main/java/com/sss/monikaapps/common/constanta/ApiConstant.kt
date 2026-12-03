@@ -60,5 +60,7 @@ object ApiConstant {
 
     const val DOWNLOAD_BANK_RECEIPT = "bank-receipt-download"
     const val CHECK_BANK_RECEIPT = "bank-receipt-check-data"
+    const val FETCH_MARKET_MAP = "denah-pasar-get"
+    const val ADD_COMMENT_MARKET_MAP = "denah-pasar-add-comment"
 
 }

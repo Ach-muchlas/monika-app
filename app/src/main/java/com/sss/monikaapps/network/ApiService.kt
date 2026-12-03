@@ -1,5 +1,6 @@
 package com.sss.monikaapps.network
 
+import com.sss.monikaapps.common.constanta.ApiConstant.ADD_COMMENT_MARKET_MAP
 import com.sss.monikaapps.common.constanta.ApiConstant.APP_VERSION
 import com.sss.monikaapps.common.constanta.ApiConstant.AUTH
 import com.sss.monikaapps.common.constanta.ApiConstant.CHECK_BANK_RECEIPT
@@ -24,6 +25,7 @@ import com.sss.monikaapps.common.constanta.ApiConstant.FETCH_DETAIL_EXPENSE
 import com.sss.monikaapps.common.constanta.ApiConstant.FETCH_DOWNLOAD_INVOICE_CUSTOMER
 import com.sss.monikaapps.common.constanta.ApiConstant.FETCH_DOWNLOAD_INVOICE_NOTA
 import com.sss.monikaapps.common.constanta.ApiConstant.FETCH_DOWNLOAD_VISIT
+import com.sss.monikaapps.common.constanta.ApiConstant.FETCH_MARKET_MAP
 import com.sss.monikaapps.common.constanta.ApiConstant.FETCH_MASTERING_EXPENSE
 import com.sss.monikaapps.common.constanta.ApiConstant.FETCH_REASON_INVOICE
 import com.sss.monikaapps.common.constanta.ApiConstant.FIRST_CHECK_DOWNLOAD
@@ -46,6 +48,7 @@ import com.sss.monikaapps.feature.invoice.data.response.GeneratePdfResponse
 import com.sss.monikaapps.feature.invoice.data.response.NotaInvoiceResponse
 import com.sss.monikaapps.feature.invoice.data.response.ReasonInvoiceResponse
 import com.sss.monikaapps.feature.login.data.response.LoginResponse
+import com.sss.monikaapps.feature.market_map.data.response.MarketMapResponse
 import com.sss.monikaapps.feature.mastering.data.response.MasteringExpenseResponse
 import com.sss.monikaapps.feature.version_check.data.response.VersionResponse
 import com.sss.monikaapps.feature.visit.data.response.VisitDownloadResponse
@@ -258,4 +261,15 @@ interface ApiService {
         @Path("total_mobile") totalMobile: Int,
     ): Response<DefaultAddResponse>
 
+    @GET(FETCH_MARKET_MAP)
+    suspend fun fetchMarketMap(
+        @Query("search") search: String?
+    ): Response<MarketMapResponse>
+
+    @FormUrlEncoded
+    @POST(ADD_COMMENT_MARKET_MAP)
+    suspend fun addCommentMarketMap(
+        @Field("id_pasar") idMarket: String,
+        @Field("komentar") comment: String,
+    ): Response<DefaultAddResponse>
 }

@@ -19,15 +19,31 @@ class SubmitPaymentInvoiceUseCase(
         gpsLat: String,
         gpsLng: String,
         dateReceipt: String,
-        paymentMethod : String,
-        idCoa : String,
+        paymentMethod: String,
+        idCoa: String,
+        statusVerification: Int,
+        reasonIdVerification: Int,
+        descReasonVerification: String,
     ): Result<String> {
 
         val date = if (status != 3) repository.getDateConfig() else dateReceipt
 
         // 1. SIMPAN LOKAL DULU (Wajib Berhasil)
         val localResult = repository.submitPaymentInvoiceLocal(
-            nota, customerId, moneyPaid, status, reasonId, descReason, gpsLat, gpsLng, date, paymentMethod, idCoa
+            nota,
+            customerId,
+            moneyPaid,
+            status,
+            reasonId,
+            descReason,
+            gpsLat,
+            gpsLng,
+            dateReceipt = date,
+            paymentMethod,
+            idCoa,
+            statusVerification,
+            reasonIdVerification,
+            descReasonVerification
         )
 
         if (localResult <= 0) {

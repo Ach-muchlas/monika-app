@@ -44,10 +44,11 @@ fun PaymentInvoiceForm(
 
     var (
         customerData, nomorNota, totalOutstanding, totalNominalNota, totalPaid, statusPaid,
-        paymentMethodPaid, paymentMethodReceipt, reasons, selectedReason, listBankReceipt,
+        statusVerification,
+        paymentMethodPaid, paymentMethodReceipt, reasons, selectedReason, selectedReasonVerification, listBankReceipt,
         selectedBankReceipt, selectedBankTransferPaid, selectedBankTransferBG, photos,
-        dateTransfer, dateReceipt, dateCheck, statusPaymentError, paymentMethodError,
-        paymentMethodReceiptError, dateTransferError, totalPaidError, reasonError,
+        dateTransfer, dateReceipt, dateCheck, statusPaymentError, statusVerificationError, paymentMethodError,
+        paymentMethodReceiptError, dateTransferError, totalPaidError, reasonError, reasonVerificationError,
         photoError, bankError, bankReceiptError, dateReceiptError, selectedBankBgError,
         dateBgError, totalPaidBgError,
     ) = state
@@ -89,6 +90,26 @@ fun PaymentInvoiceForm(
         )
 
         Spacer(Modifier.height(Dimens.MediumMargin))
+
+//        VerificationStatusSelector(
+//            statusVerified = statusVerification,
+//            statusVerificationError = statusVerificationError,
+//            onStatusVerification = { value -> onEvent(PaymentInvoiceEvent.OnStatusVerification(value)) })
+//
+//        Spacer(Modifier.height(Dimens.MediumMargin))
+//
+//        when (statusVerification) {
+//            2 -> ReasonVerification(
+//                reasons = reasons,
+//                selectedReason = selectedReasonVerification,
+//                reasonError = reasonVerificationError,
+//                onReasonChange = { reason ->
+//                    onEvent(
+//                        PaymentInvoiceEvent.OnReasonChangeVerification(reason)
+//                    )
+//                }
+//            )
+//        }
 
         PaymentStatusSelector(
             statusPaid = statusPaid, statusPaymentError, onStatusPaidChange = { value ->
@@ -217,4 +238,5 @@ fun PaymentInvoiceForm(
         )
     }
 }
+
 

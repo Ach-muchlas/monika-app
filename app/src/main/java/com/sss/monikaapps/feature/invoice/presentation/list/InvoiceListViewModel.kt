@@ -1,15 +1,10 @@
 package com.sss.monikaapps.feature.invoice.presentation.list
 
-import android.content.Context
 import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.sss.monikaapps.common.data.StatusNetwork
-import com.sss.monikaapps.common.formatter.FormatterDate
-import com.sss.monikaapps.common.helper.PdfInvoiceHelper
-import com.sss.monikaapps.common.manager.SessionManager
 import com.sss.monikaapps.common.result.Result
 import com.sss.monikaapps.feature.invoice.data.entity.CustomerInvoiceEntity
 import com.sss.monikaapps.feature.invoice.domain.usecase.GetDataGeneratePdfUseCase
@@ -30,10 +25,7 @@ import kotlinx.coroutines.launch
 class InvoiceListViewModel(
     listCustomerInvoiceUseCase: GetListCustomerInvoiceUseCase,
     private val syncManualInvoiceUseCase: SyncManualInvoiceUseCase,
-    private val getDataGeneratePdfUseCase: GetDataGeneratePdfUseCase,
 ) : ViewModel() {
-    private val sessionManager = SessionManager.getInstance()
-
     private val _searchQuery = MutableStateFlow("")
     val searchQuery = _searchQuery.asStateFlow()
     private val _selectedStatus = MutableStateFlow(7)

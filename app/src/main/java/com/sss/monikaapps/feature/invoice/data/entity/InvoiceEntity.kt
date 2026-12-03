@@ -16,10 +16,15 @@ data class InvoiceEntity(
     val nominalNota: String,
     val moneyPaid: Long,
 
+    val statusVerification: Int = 0,
+    val reasonIdVerification: Int = 0,
+    val reasonVerification: String? = null,
+
     //  0 : Belum transaksi, 1 : Bayar, 2 : Tidak Bayar, 3 Tanda terima, 4 BG
     val status: Int = 0,
     val reasonId: Int = 0,
     val reason: String? = null,
+
 
     val entryTime: String? = null,
 
@@ -30,7 +35,7 @@ data class InvoiceEntity(
     // 1 Cash, 2 transfer
     val paymentMethod: Int? = null,
     // id dari bank entity
-    val idCoaBankReceipt : String? = null,
+    val idCoaBankReceipt: String? = null,
 
     val dateReceipt: String? = null,
     //  0 : Belum transaksi, 1 : Masih dilokal, 2 : Sudah sinkron

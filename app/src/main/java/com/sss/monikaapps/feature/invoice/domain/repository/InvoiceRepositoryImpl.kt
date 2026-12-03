@@ -21,7 +21,6 @@ import com.sss.monikaapps.feature.invoice.domain.model.PaymentInvoiceRequestData
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -56,7 +55,10 @@ class InvoiceRepositoryImpl(
                         val bankName =
                             local.getBankNameById(nota.idCoaBankReceipt ?: "0")
 
-                        Log.e("CHECK_DATA_Name", "bank name : $bankName | idcoa : ${nota.idCoaBankReceipt} nota : ${nota.nomorNota} || cust : ${nota.customerId}")
+                        Log.e(
+                            "CHECK_DATA_Name",
+                            "bank name : $bankName | idcoa : ${nota.idCoaBankReceipt} nota : ${nota.nomorNota} || cust : ${nota.customerId}"
+                        )
                         local.getPhotoNotaByIdNota(nota.id, parentType).map { photos ->
                             NotaWithPhotos(nota, bankName, photos)
                         }
@@ -85,6 +87,9 @@ class InvoiceRepositoryImpl(
         dateReceipt: String,
         paymentMethod: String,
         idCoa: String,
+        statusVerification: Int,
+        reasonIdVerification: Int,
+        descReasonVerification: String,
     ): Int = local.submitPaymentInvoice(
         nota,
         customerId,
@@ -96,7 +101,8 @@ class InvoiceRepositoryImpl(
         gpsLng,
         dateReceipt,
         paymentMethod,
-        idCoa
+        idCoa,
+        statusVerification, reasonIdVerification, descReasonVerification
     )
 
     override suspend fun getDateConfig(): String = localConfig.getDateConfig()
@@ -186,6 +192,9 @@ class InvoiceRepositoryImpl(
             idCoa = dataLocal.idCoa,
             photos = photosLocal.map { File(it.filePath) },
             createdAtPhotos = photosLocal.map { it.createdAt },
+            statusVerification = dataLocal.statusVerification,
+            idReasonVerification = dataLocal.idReasonVerification,
+            descReasonVerification = dataLocal.descReasonVerification
         )
     }
 }

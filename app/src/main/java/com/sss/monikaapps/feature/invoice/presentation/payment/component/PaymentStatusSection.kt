@@ -51,6 +51,7 @@ fun PaymentStatusSelector(
     )
 
     Column(verticalArrangement = Arrangement.spacedBy(Dimens.SmallMargin)) {
+        Text(text = stringResource(R.string.text_status_payment), style = BodyPopBold)
         // Baris 1: Bayar & Tidak Bayar
         Row(Modifier.fillMaxWidth()) {
             StatusItem(statuses[0], statusPaid, onStatusPaidChange, Modifier.weight(1f))

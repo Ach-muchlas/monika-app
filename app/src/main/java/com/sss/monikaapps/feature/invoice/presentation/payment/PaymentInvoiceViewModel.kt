@@ -66,7 +66,9 @@ class PaymentInvoiceViewModel(
                         customerData = "${data.customerId} - ${data.customerName}",
                         nomorNota = nomorNota,
                         totalOutstanding = formatCurrency(data.outstandingNota.toLong()),
-                        totalNominalNota = formatCurrency(data.nominalNota.toLong())
+                        totalNominalNota = formatCurrency(data.nominalNota.toLong()),
+                        statusVerification = 1,
+                        statusPaid = STATUS_PAID
                     )
                 }
             }
@@ -95,7 +97,13 @@ class PaymentInvoiceViewModel(
         when (event) {
 
             is PaymentInvoiceEvent.OnPaidChange -> {
-                _state.update { it.copy(totalPaid = event.value, totalPaidError = null, totalPaidBgError = null) }
+                _state.update {
+                    it.copy(
+                        totalPaid = event.value,
+                        totalPaidError = null,
+                        totalPaidBgError = null
+                    )
+                }
             }
 
             is PaymentInvoiceEvent.OnStatusPaidChange -> {
@@ -106,6 +114,15 @@ class PaymentInvoiceViewModel(
                         totalPaid = if (event.status == STATUS_PAID) it.totalPaid else "",
                         photoError = null,
                         statusError = null
+                    )
+                }
+            }
+
+            is PaymentInvoiceEvent.OnStatusVerification -> {
+                _state.update {
+                    it.copy(
+                        statusVerification = event.status,
+                        selectedReasonVerification = if (event.status == 0) it.selectedReasonVerification else null,
                     )
                 }
             }
@@ -129,6 +146,15 @@ class PaymentInvoiceViewModel(
 
             is PaymentInvoiceEvent.OnReasonChange -> {
                 _state.update { it.copy(selectedReason = event.reason, reasonError = null) }
+            }
+
+            is PaymentInvoiceEvent.OnReasonChangeVerification -> {
+                _state.update {
+                    it.copy(
+                        selectedReasonVerification = event.reason,
+                        reasonVerificationError = null
+                    )
+                }
             }
 
             is PaymentInvoiceEvent.OnBankSelected -> {
@@ -167,6 +193,7 @@ class PaymentInvoiceViewModel(
                 _state.update { it.copy(photos = event.photos) }
                 val current = _state.value
 
+                Log.e("PaymentInvoiceviewmodel", "Log error : ${current.statusVerificationError}")
                 val result = ValidationForm.validate(current)
 
                 if (!result.isValid()) {
@@ -184,7 +211,9 @@ class PaymentInvoiceViewModel(
                             bankReceiptError = result.bankReceiptError,
                             selectedBankBgError = result.bankBgError,
                             dateBgError = result.dateBgError,
-                            totalPaidBgError = result.moneyPaidBgError
+                            totalPaidBgError = result.moneyPaidBgError,
+                            statusVerificationError = result.statusVerificationError,
+                            reasonVerificationError = result.reasonVerificationError
                         )
                     }
                     return
@@ -214,19 +243,20 @@ class PaymentInvoiceViewModel(
         val current = _state.value
 
         val amount = current.totalPaid.ifEmpty { "0" }.toLong()
-        val bank = when(current.statusPaid){
+        val bank = when (current.statusPaid) {
             STATUS_PAID -> current.selectedBankTransferPaid
             STATUS_RECEIPT -> current.selectedBankReceipt
             else -> current.selectedBankTransferBG
         }
 
-        val dateReceiptOrTransfer = when(current.statusPaid){
+        val dateReceiptOrTransfer = when (current.statusPaid) {
             STATUS_PAID -> current.dateTransfer
             STATUS_BG_CHECK -> current.dateCheck
             else -> current.dateReceipt
         }
 
-        val paymentMethod = if (current.statusPaid == STATUS_PAID) current.paymentMethodPaid else current.paymentMethodReceipt
+        val paymentMethod =
+            if (current.statusPaid == STATUS_PAID) current.paymentMethodPaid else current.paymentMethodReceipt
 
         viewModelScope.launch {
             _submitState.value = Result.loading(null)
@@ -242,7 +272,10 @@ class PaymentInvoiceViewModel(
                 gpsLng = gpsLng,
                 dateReceipt = dateReceiptOrTransfer ?: "-",
                 paymentMethod = paymentMethod.toString(),
-                idCoa = bank?.idCoa ?: "0"
+                idCoa = bank?.idCoa ?: "0",
+                statusVerification = current.statusVerification,
+                reasonIdVerification = current.selectedReasonVerification?.idReason?.toInt() ?: 0,
+                descReasonVerification = current.selectedReasonVerification?.descReason ?: "-"
             )
 
             _submitState.value = result

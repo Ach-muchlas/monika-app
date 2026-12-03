@@ -75,14 +75,6 @@ fun CardListInvoice(
                     overflow = TextOverflow.Ellipsis
                 )
             }
-
-//            Text(
-//                text = when (data.syncStatus) {
-//                    1, 2 -> "Check In"
-//                    3, 4 -> "Check Out"
-//                    else -> ""
-//                }, style = BodyPopBold.copy(color = Gray, fontSize = Dimens.MediumFont)
-//            )
         }
     }
 }

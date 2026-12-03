@@ -57,6 +57,9 @@ interface InvoiceLocalDataSource {
         dateReceipt: String,
         paymentMethod: String,
         idCoa: String,
+        statusVerification: Int,
+        reasonIdVerification: Int,
+        descReasonVerification: String,
     ): Int
 
     suspend fun getPaymentInvoiceRequest(

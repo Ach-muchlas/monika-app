@@ -22,7 +22,7 @@ import com.sss.monikaapps.feature.visit.data.entity.VisitEntity
     entities = [ActivityEntity::class, PhotoEntity::class, VisitEntity::class,
                 LogEntity::class, ConfigDownloadDataEntity::class, InvoiceEntity::class,
                 CustomerInvoiceEntity::class, ReasonEntity::class, BankReceiptEntity::class],
-    version = 29,
+    version = 30,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {

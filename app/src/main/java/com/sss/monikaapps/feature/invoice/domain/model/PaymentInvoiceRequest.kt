@@ -30,8 +30,11 @@ data class PaymentInvoiceRequest(
     val dateNota: String,
     val amount: String,
     val dateReceipt: String,
-    val paymentMethod : String,
-    val idCoa : String,
+    val paymentMethod: String,
+    val idCoa: String,
+    val statusVerification: Int,
+    val idReasonVerification: Int,
+    val descReasonVerification: String,
     val photos: List<File>?,
     val createdAtPhotos: List<String>?,
 )
@@ -63,6 +66,9 @@ fun PaymentInvoiceRequest.toMultipartBody(): Map<String, RequestBody> {
         put("tanggal_tanda_terima", dateReceipt.toRequestBody(mediaType))
         put("metode_pembayaran", paymentMethod.toRequestBody(mediaType))
         put("id_coa", idCoa.toRequestBody(mediaType))
+        put("status_verifikasi", statusVerification.toString().toRequestBody(mediaType))
+        put("id_reason_verifikasi", idReasonVerification.toString().toRequestBody(mediaType))
+        put("desc_reason_verifikasi", descReasonVerification.toRequestBody(mediaType))
     }
 }
 

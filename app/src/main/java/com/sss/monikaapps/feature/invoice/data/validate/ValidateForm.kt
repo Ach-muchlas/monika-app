@@ -16,6 +16,8 @@ object ValidationForm {
         val paidAmount = cleanCurrency(state.totalPaid)
         val outstandingAmount = cleanCurrency(state.totalOutstanding)
 
+        var statusVerificationError : String? = null
+        var reasonVerificationError : String? = null
         var statusPaymentError: String? = null
         var methodPaymentError: String? = null
         var methodPaymentReceiptError: String? = null
@@ -30,6 +32,14 @@ object ValidationForm {
         var dateBgError: String? = null
         var moneyPaidBgError: String? = null
 
+        when(state.statusVerification){
+            0 -> statusVerificationError = "Verifikasi nota harus dipilih"
+            2 -> {
+                if (state.selectedReasonVerification == null) {
+                    reasonVerificationError = "Alasan tidak valid harus dipilih."
+                }
+            }
+        }
         when (state.statusPaid) {
             0 -> statusPaymentError = "Status pembayaran harus di pilih"
 
@@ -116,7 +126,9 @@ object ValidationForm {
             dateError,
             bankBgError,
             dateBgError,
-            moneyPaidBgError
+            moneyPaidBgError,
+            statusVerificationError,
+            reasonVerificationError
         )
     }
 
@@ -134,6 +146,8 @@ object ValidationForm {
         val bankBgError: String? = null,
         val dateBgError: String? = null,
         val moneyPaidBgError: String? = null,
+        val statusVerificationError: String? = null,
+        val reasonVerificationError: String? = null,
     ) {
         fun isValid(): Boolean {
             return statusPaymentError == null &&
@@ -148,7 +162,9 @@ object ValidationForm {
                     dateError == null &&
                     bankBgError == null &&
                     dateBgError == null &&
-                    moneyPaidBgError == null
+                    moneyPaidBgError == null &&
+                    statusVerificationError == null &&
+                    reasonVerificationError == null
         }
     }
 }

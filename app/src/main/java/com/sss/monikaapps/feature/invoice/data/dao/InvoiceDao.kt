@@ -106,7 +106,7 @@ interface InvoiceDao {
             a.gpsLatUser as userLat, a.gpsLngUser as userLng, a.status as isStatus, a.entryTime, 
             a.outstandingNota, a.moneyPaid as payment,(SELECT createAd FROM config_download_data_table LIMIT 1) as dateDownload, 
             a.reasonId as idReason, a.reason as descReason, a.distanceDifference, a.dueDate, a.dateNota,a.nominalNota as amount, 
-            a.dateReceipt, a.paymentMethod, a.idCoaBankReceipt as idCoa
+            a.dateReceipt, a.paymentMethod, a.idCoaBankReceipt as idCoa, a.statusVerification, a.reasonIdVerification as idReasonVerification, a.reasonVerification as descReasonVerification
         FROM invoice_table a 
         JOIN customer_invoice_table b on a.customerId = b.customerId
         WHERE a.nomorNota = :nota AND a.customerId = :customerId
@@ -125,7 +125,7 @@ interface InvoiceDao {
             a.gpsLatUser as userLat, a.gpsLngUser as userLng, a.status as isStatus, a.entryTime, 
             a.outstandingNota, a.moneyPaid as payment, (SELECT createAd FROM config_download_data_table LIMIT 1) as dateDownload, 
             a.reasonId as idReason, a.reason as descReason, a.distanceDifference, a.dueDate, a.dateNota ,a.nominalNota as amount, 
-            a.dateReceipt,a.paymentMethod, a.idCoaBankReceipt as idCoa
+            a.dateReceipt,a.paymentMethod, a.idCoaBankReceipt as idCoa, a.statusVerification,  a.reasonIdVerification as idReasonVerification, a.reasonVerification as descReasonVerification
         FROM invoice_table a 
         JOIN customer_invoice_table b on a.customerId = b.customerId
         WHERE a.status <> 0 AND a.syncStatus = 1
@@ -139,7 +139,8 @@ interface InvoiceDao {
         SET moneyPaid = :moneyPaid, status = :status, reasonId = :reasonId, 
             reason = :descReason, entryTime = :entryTime, gpsLatUser = :gpsLat, gpsLngUser = :gpsLng,
             dateReceipt = :dateReceipt,distanceDifference = :distanceDifference ,syncStatus = 1, 
-            idCoaBankReceipt = :idCoa,paymentMethod = :paymentMethod 
+            idCoaBankReceipt = :idCoa,paymentMethod = :paymentMethod, 
+             statusVerification = :statusVerification ,reasonIdVerification = :reasonIdVerification, reasonVerification = :descReasonVerification
         WHERE nomorNota = :nota AND customerId = :customerId
     """
     )
@@ -155,8 +156,11 @@ interface InvoiceDao {
         gpsLng: String,
         distanceDifference: String,
         dateReceipt: String,
-        paymentMethod : String,
-        idCoa : String,
+        paymentMethod: String,
+        idCoa: String,
+        statusVerification: Int,
+        reasonIdVerification: Int,
+        descReasonVerification: String,
     ): Int
 
     /*
@@ -179,6 +183,9 @@ interface InvoiceDao {
         PHOTO
      */
     @Query("Select filePath, createdAt FROM photo_table WHERE parentId = :idNota AND parentFeature = :parentFeature")
-    suspend fun getPhotoPaymentInvoice(idNota: String, parentFeature: Int): List<PhotoPaymentInvoice>
+    suspend fun getPhotoPaymentInvoice(
+        idNota: String,
+        parentFeature: Int
+    ): List<PhotoPaymentInvoice>
 
 }

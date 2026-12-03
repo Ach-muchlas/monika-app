@@ -44,6 +44,7 @@ import com.sss.monikaapps.feature.invoice.presentation.generate_pdf.GeneratePdfS
 import com.sss.monikaapps.feature.invoice.presentation.list.InvoiceListScreen
 import com.sss.monikaapps.feature.invoice.presentation.payment.PaymentInvoiceScreen
 import com.sss.monikaapps.feature.login.presentation.LoginScreen
+import com.sss.monikaapps.feature.market_map.presentation.MarketMapScreen
 import com.sss.monikaapps.feature.mastering.presentation.MasterScreen
 import com.sss.monikaapps.feature.mastering.presentation.MasteringCategoryExpenseScreen
 import com.sss.monikaapps.feature.photo.PhotoDetailScreen
@@ -388,6 +389,15 @@ fun AppNavGraph(
             Routes.GENERATE_PDF
         ) {
             GeneratePdfScreen(navController)
+        }
+
+        composable(Routes.MAP) {
+            MarketMapScreen(
+                onBackClick = { navController.popBackStack() },
+                onShowImage = { url ->
+                    navController.navigateToDestination(RouteDestination.ToDetailPhoto(url))
+                }
+            )
         }
     }
 }

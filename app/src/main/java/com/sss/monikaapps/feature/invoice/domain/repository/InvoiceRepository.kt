@@ -31,6 +31,9 @@ interface InvoiceRepository {
         dateReceipt: String,
         paymentMethod : String,
         idCoa : String,
+        statusVerification: Int,
+        reasonIdVerification: Int,
+        descReasonVerification: String,
     ): Int
 
     suspend fun getDateConfig() : String

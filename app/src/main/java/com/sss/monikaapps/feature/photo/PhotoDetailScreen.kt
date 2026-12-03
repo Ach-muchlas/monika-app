@@ -1,12 +1,11 @@
 package com.sss.monikaapps.feature.photo
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.rememberTransformableState
 import androidx.compose.foundation.gestures.transformable
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -38,12 +37,13 @@ fun PhotoDetailScreen(
         offset += panChange
     }
     val imageLoader = rememberImageLoader()
+    Log.e("CHECK_URL", "data :$urlPhoto")
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(BackgroundLayout)
-            .padding(top = Dimens.MediumMargin)
+            .padding(Dimens.MediumMargin)
     ) {
         CustomTopBar(
             title = "Detail Foto",

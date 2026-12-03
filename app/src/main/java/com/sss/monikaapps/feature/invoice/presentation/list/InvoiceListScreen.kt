@@ -50,9 +50,6 @@ fun InvoiceListScreen(
     onDownload: () -> Unit,
 ) {
 
-    val context = LocalContext.current
-
-
     val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
     val result by viewModel.customerInvoice.collectAsStateWithLifecycle()
 
