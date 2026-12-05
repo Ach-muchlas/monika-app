@@ -16,10 +16,23 @@ import com.sss.monikaapps.common.component.CustomTopBar
 import com.sss.monikaapps.common.formatter.FormatterDate
 import com.sss.monikaapps.common.theme.BackgroundLayout
 import com.sss.monikaapps.common.theme.Dimens
+import com.sss.monikaapps.feature.update_customer.presentation.component.CardDetailCustomerForUpdate
 import com.sss.monikaapps.feature.update_customer.presentation.component.CardInfoSalesLocation
+import com.sss.monikaapps.feature.visit.data.entity.VisitEntity
 
 @Composable
 fun UpdateCustomerScreen() {
+    val data = VisitEntity(
+        customerId = "01.A009171",
+        customerName = "Achmad Muchlasin",
+        address = "Laban Rt 20 Rw 09 Menganti Gresik",
+        desa = "Laban",
+        kecamatan = "Menganti",
+        kota = "Gresik",
+        provinsi = "Jawa Timur",
+        customerLatitude = "0.0",
+        customerLongitude = "0.0",
+    )
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -44,7 +57,11 @@ fun UpdateCustomerScreen() {
                 latitude = "0.0",
                 longitude = "0.0",
                 onOpenMapsClick = {},
-                onRefreshCoordinateClick = {})
+                onRefreshCoordinateClick = {}
+            )
+            Spacer(Modifier.height(Dimens.MediumMargin))
+
+            CardDetailCustomerForUpdate(data) { }
         }
     }
 }
