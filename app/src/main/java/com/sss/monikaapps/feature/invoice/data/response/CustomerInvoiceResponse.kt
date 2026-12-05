@@ -1,8 +1,6 @@
 package com.sss.monikaapps.feature.invoice.data.response
 
 import com.google.gson.annotations.SerializedName
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.SerialName
 
 data class CustomerInvoiceResponse(
 
@@ -16,7 +14,7 @@ data class CustomerInvoiceResponse(
 	val message: String? = null,
 
 	@SerializedName("status")
-	val status: Int? = null
+	val status: Int? = null,
 )
 
 data class DataItemCustomerInvoice(
@@ -37,5 +35,5 @@ data class DataItemCustomerInvoice(
 	val customerName: String? = null,
 
 	@SerializedName("alamat")
-	val address: String? = null
+	val address: String? = null,
 )

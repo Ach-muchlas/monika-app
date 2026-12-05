@@ -170,6 +170,10 @@ fun NavController.navigateToDestination(
         RouteDestination.UpdateDataToUpdateInvoice -> {
             navigate(Routes.UPDATE_DATA_INVOICE) { launchSingleTop = true }
         }
+
+        is RouteDestination.DetailVisitToUpdateCustomer -> {
+            navigate(Routes.updateCustomer(destination.idVisit)) { launchSingleTop = true }
+        }
     }
 
 }

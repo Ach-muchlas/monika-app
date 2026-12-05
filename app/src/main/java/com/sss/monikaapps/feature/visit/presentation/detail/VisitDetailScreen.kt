@@ -1,8 +1,10 @@
 package com.sss.monikaapps.feature.visit.presentation.detail
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,8 +22,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.sss.monikaapps.R
+import com.sss.monikaapps.common.component.CustomOutlineButton
 import com.sss.monikaapps.common.component.CustomPrimaryButton
 import com.sss.monikaapps.common.component.CustomTopBar
 import com.sss.monikaapps.common.constanta.FeatureActivityConstant.CHECK_IN
@@ -51,6 +55,7 @@ fun VisitDetailScreen(
     viewModel: VisitDetailViewModel = koinViewModel(),
     onClickButton: (idVisit: String, typeForm: String) -> Unit,
     clickDetailPhoto: (url: String) -> Unit,
+    onClickedEditCustomer: (idVisit: String) -> Unit,
 ) {
     val context = LocalContext.current
 
@@ -178,20 +183,40 @@ fun VisitDetailScreen(
             }
         }
 
-        CustomPrimaryButton(
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = Dimens.MediumMargin),
-            text = stringResource(R.string.text_gmaps),
-            colors = listOf(
-                Color(0xFF5ED293),
-                Color(0xFF27AE60),
-                Color(0xFF1E8449)
-            ),
-            onClick = {
-                openGoogleMaps(context, lat = customerLat, lng = customerLng)
-            }
-        )
+                .padding(horizontal = Dimens.MediumMargin, vertical = Dimens.SmallMargin),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            CustomPrimaryButton(
+                modifier = Modifier.weight(1f),
+                text = stringResource(R.string.text_gmaps),
+                colors = listOf(
+                    Color(0xFF5ED293),
+                    Color(0xFF27AE60),
+                    Color(0xFF1E8449)
+                ),
+                onClick = {
+                    openGoogleMaps(context, lat = customerLat, lng = customerLng)
+                }
+            )
+
+            CustomOutlineButton(
+                modifier = Modifier.weight(1.3f),
+                text = "Edit",
+                icon = R.drawable.icon_update_customer,
+                contentColor = Color(0xFF7A3E0A),
+                borderColor = Color(0xFFD5C4B8),
+                onClick = {
+                    onClickedEditCustomer.invoke(idVisit)
+                }
+            )
+
+        }
+
+
     }
 }
 

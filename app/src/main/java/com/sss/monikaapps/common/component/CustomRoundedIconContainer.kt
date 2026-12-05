@@ -2,6 +2,7 @@ package com.sss.monikaapps.common.component
 
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -16,16 +17,18 @@ import com.sss.monikaapps.common.theme.Dimens
 @Composable
 fun CustomRoundedIconContainer(
     modifier: Modifier = Modifier,
-    size: Dp = 42.dp,
+    size: Dp = 44.dp,
     onClick: () -> Unit,
     content: @Composable BoxScope.() -> Unit
 ) {
     CustomPressableCard(
-        modifier = modifier.size(size).singleClick {onClick()},
-        shape = RoundedCornerShape(Dimens.ExtraExtraLargeMargin),
-        elevation = 8.dp,
-        backgroundBrush = Brush.linearGradient(
-            listOf(Color.White, Color(0xFFF2F2F2))
+        modifier = modifier.size(size),
+        shape = CircleShape,
+        backgroundBrush = Brush.verticalGradient(
+            listOf(Color.White, Color(0xFFFCFAF8))
+        ),
+        borderBrush = Brush.verticalGradient(
+            listOf(Color(0xFFF0E6DF), Color(0xFFDCD0C7))
         ),
         onClick = onClick
     ) {

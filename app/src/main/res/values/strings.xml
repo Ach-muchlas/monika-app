@@ -62,7 +62,7 @@
     <string name="master_expense">Master Pengeluaran</string>
     <string name="text_description_expense">Catatan *</string>
     <string name="title_activity_main">MainActivity</string>
-    <string name="text_gmaps">Lihat Google Maps</string>
+    <string name="text_gmaps">Lihat Maps</string>
     <string name="text_download">Download Apk</string>
     <string name="text_update_version">"Update Versi Aplikasi"</string>
     <string name="text_update_version_desc">"Versi aplikasi anda masih menggunakan versi lama. Update aplikasi anda ke versi yang terbaru. "</string>
@@ -101,5 +101,6 @@
     <string name="list_map_market">Denah Pasar</string>
     <string name="text_status_payment">Status Pembayaran</string>
     <string name="text_status_verification">Verifikasi Data Nota</string>
+    <string name="text_update_customer">Update Customer</string>
 
 </resources>

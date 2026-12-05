@@ -1,16 +1,20 @@
 package com.sss.monikaapps.common.component
 
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -22,11 +26,13 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sss.monikaapps.common.theme.Dimens
 import com.sss.monikaapps.common.theme.PeachDark
 import com.sss.monikaapps.common.theme.PeachLight
+import com.sss.monikaapps.common.theme.Primary
 import com.sss.monikaapps.common.theme.TitlePopBold
 
 @Composable
@@ -35,6 +41,8 @@ fun CustomPrimaryButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     isLoading: Boolean = false,
+    @DrawableRes icon: Int? = null,
+    contentColor: Color = Primary,
     colors: List<Color> = listOf(
         PeachLight.copy(alpha = 0.95f),
         PeachDark
@@ -103,6 +111,16 @@ fun CustomPrimaryButton(
                 strokeWidth = 2.dp
             )
         } else {
+            if (icon != null && icon != 0) {
+                Icon(
+                    painter = painterResource(id = icon),
+                    contentDescription = null,
+                    tint = contentColor,
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+            }
+
             Text(
                 text = text,
                 color = Color.White,

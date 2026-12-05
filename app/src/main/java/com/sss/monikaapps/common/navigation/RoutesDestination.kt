@@ -65,4 +65,6 @@ sealed class RouteDestination {
     data object InvoiceToGeneratePdf : RouteDestination()
 
     data object UpdateDataToUpdateInvoice : RouteDestination()
+
+    data class DetailVisitToUpdateCustomer(val idVisit : String) : RouteDestination()
 }

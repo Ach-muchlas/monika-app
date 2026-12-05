@@ -37,6 +37,8 @@ object Routes {
     const val INVOICE = "invoice"
     const val MASTER_DATA_EXPENSE = "master_data_expense"
 
+    const val UPDATE_CUSTOMER = "update_customer/{$ID_VISIT}"
+
     const val CREATE_ACTIVITY = "create_activity/{$TYPE_ACTIVITY}"
 
     const val UPDATE_ACTIVITY =
@@ -87,4 +89,6 @@ object Routes {
     fun detailInvoice(customerId: String): String = "detail_invoice/$customerId"
     fun paymentInvoice(idInvoice: String, nomorNota: String, customerId: String): String =
         "payment_invoice/$idInvoice/$nomorNota/$customerId"
+
+    fun updateCustomer(idVisit : String) = "update_customer/$idVisit"
 }

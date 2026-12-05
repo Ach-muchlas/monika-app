@@ -50,6 +50,7 @@ import com.sss.monikaapps.feature.mastering.presentation.MasteringCategoryExpens
 import com.sss.monikaapps.feature.photo.PhotoDetailScreen
 import com.sss.monikaapps.feature.result_download.presentation.ResultDownloadScreen
 import com.sss.monikaapps.feature.setting.presentation.SettingScreen
+import com.sss.monikaapps.feature.update_customer.presentation.UpdateCustomerScreen
 import com.sss.monikaapps.feature.update_data.presentation.UpdateDataScreen
 import com.sss.monikaapps.feature.update_data_invoice.presentation.UpdateDataInvoiceScreen
 import com.sss.monikaapps.feature.visit.presentation.detail.VisitDetailScreen
@@ -312,7 +313,13 @@ fun AppNavGraph(
                     navController.navigateToDestination(
                         RouteDestination.VisitDetailToCheckInVisit(idVisit, type)
                     )
-                })
+                },
+                onClickedEditCustomer = { idVisit ->
+                    navController.navigateToDestination(
+                        RouteDestination.DetailVisitToUpdateCustomer(idVisit)
+                    )
+                }
+            )
         }
 
         composable(
@@ -398,6 +405,10 @@ fun AppNavGraph(
                     navController.navigateToDestination(RouteDestination.ToDetailPhoto(url))
                 }
             )
+        }
+
+        composable(Routes.UPDATE_CUSTOMER) {
+            UpdateCustomerScreen()
         }
     }
 }

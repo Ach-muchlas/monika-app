@@ -15,9 +15,6 @@ class VisitDetailViewModel(
 ) :
     ViewModel() {
 
-    private val _visitResult = MutableLiveData<Result<List<VisitEntity>>>()
-    val visitResult: LiveData<Result<List<VisitEntity>>> = _visitResult
-
     private val _visitDetailResult = MutableLiveData<Result<DataItemDetailVisitLocal>>()
     val visitDetailResult: LiveData<Result<DataItemDetailVisitLocal>> = _visitDetailResult
 
