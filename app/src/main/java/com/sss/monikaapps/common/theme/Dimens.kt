@@ -10,7 +10,6 @@ object Dimens {
     val ExtraSmallCornerRadius = 8.dp
     val SmallCornerRadius = 12.dp
     val MediumCornerRadius = 16.dp
-    val LargeCornerRadius = 20.dp
 
     // Margin / Padding
     val ExtraExtraSmallMargin = 6.dp
@@ -20,6 +19,7 @@ object Dimens {
     val LargeMargin = 20.dp
     val ExtraLargeMargin = 30.dp
     val ExtraExtraLargeMargin = 40.dp
+    val SizeTextFieldIsMultiLine = 80.dp
 
     // Font sizes
     val ExtraExtraSmallFont = 5.sp
@@ -28,5 +28,5 @@ object Dimens {
     val MediumFont = 14.sp
     val LargeFont = 16.sp
     val ExtraLargeFont = 20.sp
-    val TitleAppBar = 18.sp
+
 }

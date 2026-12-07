@@ -186,7 +186,11 @@ fun VisitDetailScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = Dimens.MediumMargin, vertical = Dimens.SmallMargin),
+                .padding(
+                    start = Dimens.MediumMargin,
+                    end = Dimens.MediumMargin,
+                    bottom = Dimens.SmallMargin
+                ),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -213,7 +217,6 @@ fun VisitDetailScreen(
                     onClickedEditCustomer.invoke(idVisit)
                 }
             )
-
         }
 
 

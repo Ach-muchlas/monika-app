@@ -26,30 +26,38 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sss.monikaapps.R
+import com.sss.monikaapps.common.component.CustomSelectableOptionButton
+import com.sss.monikaapps.common.component.CustomTextField
 import com.sss.monikaapps.common.component.ReadOnlyFieldBox
 import com.sss.monikaapps.common.component.ReadOnlyFieldWithBorderBox
 import com.sss.monikaapps.common.component.RequiredFieldLabel
 import com.sss.monikaapps.common.theme.Dimens
+import com.sss.monikaapps.common.theme.Spruce
 import com.sss.monikaapps.common.theme.TitlePopBold
 import com.sss.monikaapps.common.theme.TitlePopSemiBold
+import com.sss.monikaapps.common.theme.brownAccent
+import com.sss.monikaapps.common.theme.peachTint
+import com.sss.monikaapps.common.theme.warmBorder
 import com.sss.monikaapps.feature.visit.data.entity.VisitEntity
 
 @Composable
 fun CardDetailCustomerForUpdate(
     data: VisitEntity,
+    address: String,
+    isUpdateCoordinate: Boolean,
     modifier: Modifier = Modifier,
     @DrawableRes headerIcon: Int = R.drawable.icon_form_user,
     @DrawableRes mapIcon: Int = R.drawable.icon_form_user,
     onOpenMapsClick: () -> Unit,
+    onUpdateCoordinateChange: (Boolean) -> Unit = {}, // Callback opsional ke parent/ViewModel
+    onAddressChange: (String) -> Unit,
 ) {
+
     // Palet warna sesuai desain referensi
-    val peachTint = Color(0xFFF6EBE4)
-    val warmBorder = Color(0xFFD8CCC4)
-    val brownAccent = Color(0xFF8B4513)
-    val spruceGreen = Color(0xFF00603A)
 
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -79,21 +87,21 @@ fun CardDetailCustomerForUpdate(
                         painter = painterResource(id = headerIcon),
                         contentDescription = null,
                         tint = brownAccent,
-                        modifier = Modifier.size(20.dp)
+                        modifier = Modifier.size(Dimens.LargeMargin)
                     )
                 }
 
-                Spacer(modifier = Modifier.width(12.dp))
+                Spacer(modifier = Modifier.width(Dimens.SmallMargin))
 
                 Text(
-                    text = "Info Sales & Lokasi",
+                    text = "Detail Outlet",
                     style = TitlePopBold.copy(fontSize = 17.sp),
                     color = Color(0xFF1A1A1A)
                 )
             }
 
             HorizontalDivider(
-                modifier = Modifier.padding(vertical = 14.dp),
+                modifier = Modifier.padding(vertical = Dimens.MediumMargin),
                 thickness = 1.dp,
                 color = Color(0xFFEDE6E1)
             )
@@ -104,23 +112,27 @@ fun CardDetailCustomerForUpdate(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
+
                 RequiredFieldLabel(label = "Koordinat Customer")
 
                 Row(
                     modifier = Modifier
                         .clip(CircleShape)
-                        .background(spruceGreen)
+                        .background(Spruce)
                         .clickable { onOpenMapsClick() }
-                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                        .padding(
+                            horizontal = Dimens.SmallMargin,
+                            vertical = Dimens.ExtraExtraSmallMargin
+                        ),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
                         painter = painterResource(id = mapIcon),
                         contentDescription = null,
                         tint = Color.White,
-                        modifier = Modifier.size(14.dp)
+                        modifier = Modifier.size(Dimens.MediumMargin)
                     )
-                    Spacer(modifier = Modifier.width(6.dp))
+                    Spacer(modifier = Modifier.width(Dimens.ExtraExtraSmallMargin))
                     Text(
                         text = "Buka Maps",
                         color = Color.White,
@@ -129,7 +141,7 @@ fun CardDetailCustomerForUpdate(
                 }
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(Dimens.ExtraSmallMargin))
 
             // 5. Kotak Latitude & Longitude Sejajar
             Row(
@@ -148,25 +160,63 @@ fun CardDetailCustomerForUpdate(
                 )
             }
 
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(Dimens.MediumMargin))
             // 3. Field customer name
             RequiredFieldLabel(label = "Nama Customer")
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(Dimens.ExtraExtraSmallMargin))
             ReadOnlyFieldBox(
-                text = data.customerName,
+                text = data.customerId + data.customerName,
                 backgroundColor = peachTint,
                 borderColor = warmBorder
             )
 
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(Dimens.MediumMargin))
             // 3. Field customer address
             RequiredFieldLabel(label = "Alamat Customer")
-            Spacer(modifier = Modifier.height(6.dp))
-            ReadOnlyFieldBox(
-                text = data.address,
-                backgroundColor = peachTint,
-                borderColor = warmBorder
+            Spacer(modifier = Modifier.height(Dimens.ExtraExtraSmallMargin))
+            CustomTextField(
+                value = address,
+                modifier = Modifier.height(100.dp),
+                onValueChange = onAddressChange,
+                hint = stringResource(R.string.text_input_address), // Sesuaikan string resource hint alamat
+                isMultiline = true
             )
+
+
+            Spacer(Modifier.height(Dimens.MediumMargin))
+            RequiredFieldLabel(label = "Apakah Update Koordinate Baru? ")
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = Dimens.ExtraExtraSmallCornerRadius),
+                horizontalArrangement = Arrangement.spacedBy(Dimens.SmallMargin),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                CustomSelectableOptionButton(
+                    modifier = Modifier.weight(1f),
+                    text = stringResource(R.string.text_yes),
+                    isSelected = isUpdateCoordinate,
+                    onClick = {
+                        onUpdateCoordinateChange(true)
+                    }
+                )
+
+                // Tombol "Tidak"
+                CustomSelectableOptionButton(
+                    modifier = Modifier.weight(1f),
+                    text = "Tidak",
+                    isSelected = !isUpdateCoordinate,
+                    selectedColors = listOf(
+                        Color(0xFFF27878),
+                        Color(0xFFE74C3C),
+                        Color(0xFFB03A2E)
+                    ),
+                    onClick = {
+                        onUpdateCoordinateChange(false)
+                    }
+                )
+            }
         }
     }
 }

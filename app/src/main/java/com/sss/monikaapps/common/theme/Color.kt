@@ -23,3 +23,6 @@ val PeachMid = Color(0xFFD18B61)
 val PeachDark = Color(0xFF9C5A32)
 
 
+val peachTint = Color(0xFFF6EBE4)
+val warmBorder = Color(0xFFD8CCC4)
+val brownAccent = Color(0xFF8B4513)

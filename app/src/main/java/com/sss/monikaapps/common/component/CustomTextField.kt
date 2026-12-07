@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -127,7 +128,7 @@ fun CustomTextField(
                                 bottom = 16.dp
                             )
                         ),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = if (isMultiline) Alignment.Top else Alignment.CenterVertically
                 ) {
                     // Leading Icon
                     leadingIcon?.let {
@@ -137,7 +138,7 @@ fun CustomTextField(
                     }
 
                     Box(
-                        modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart
+                        modifier = Modifier.weight(1f), contentAlignment = if (isMultiline) Alignment.TopStart else Alignment.CenterStart
                     ) {
                         if (value.isEmpty()) {
                             Text(
@@ -210,7 +211,7 @@ fun ReadOnlyFieldBox(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(48.dp)
+            .defaultMinSize(minHeight = 48.dp)
             .clip(RoundedCornerShape(Dimens.MediumCornerRadius))
             .background(backgroundColor)
             .border(
@@ -232,6 +233,7 @@ fun ReadOnlyFieldBox(
         Spacer(modifier = Modifier.width(10.dp))
         Text(
             text = text,
+            maxLines = 3,
             style = BodyPopMedium.copy(color = Color(0xFF1F1F1F), fontSize = Dimens.MediumFont),
             overflow = TextOverflow.Ellipsis
         )

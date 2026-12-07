@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import coil.compose.AsyncImage
@@ -166,6 +167,102 @@ fun CustomMultiPhotoCard(
                                 tint = Gray
                             )
                         }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun CustomSinglePhotoCard(
+    photo: String?,
+    modifier: Modifier = Modifier,
+    title: String = "Masukkan foto aktivitas",
+    onAddPhoto: () -> Unit,
+    onDeletePhoto: () -> Unit,
+) {
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        tonalElevation = 6.dp,
+        shadowElevation = 10.dp,
+        border = BorderStroke(1.dp, Color.Black.copy(alpha = 0.08f)),
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color.White, Color(0xFFF3F6FA))
+                    )
+                )
+                .padding(12.dp)
+        ) {
+
+            if (photo.isNullOrEmpty()) {
+                // ===== EMPTY STATE =====
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(200.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Image(
+                        painter = painterResource(R.drawable.icon_add_photo),
+                        contentDescription = null,
+                        modifier = Modifier.size(80.dp),
+                    )
+
+                    Spacer(Modifier.height(Dimens.SmallMargin))
+
+                    Text(title, style = BodyPopMedium, color = Gray, textAlign = TextAlign.Center)
+
+                    Spacer(Modifier.height(Dimens.SmallMargin))
+
+                    CustomOutlineButton(
+                        "Ambil Foto",
+                        modifier = Modifier
+                            .fillMaxWidth(0.5f)
+                            .height(40.dp)
+                    ) {
+                        onAddPhoto()
+                    }
+                }
+            } else {
+                // ===== SINGLE PHOTO PREVIEW =====
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(200.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(Color.LightGray)
+                ) {
+                    AsyncImage(
+                        model = photo.toUri(),
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
+
+                    // ❌ Delete button
+                    IconButton(
+                        onClick = onDeletePhoto,
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(8.dp)
+                            .size(32.dp)
+                            .background(
+                                Color.Black.copy(alpha = 0.5f),
+                                CircleShape
+                            )
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Close,
+                            contentDescription = "Hapus foto",
+                            tint = Color.White,
+                            modifier = Modifier.size(18.dp)
+                        )
                     }
                 }
             }

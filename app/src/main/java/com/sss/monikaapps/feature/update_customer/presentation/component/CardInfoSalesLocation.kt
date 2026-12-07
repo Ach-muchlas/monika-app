@@ -33,8 +33,12 @@ import com.sss.monikaapps.common.component.ReadOnlyFieldWithBorderBox
 import com.sss.monikaapps.common.component.ReadOnlyFieldBox
 import com.sss.monikaapps.common.component.RequiredFieldLabel
 import com.sss.monikaapps.common.theme.Dimens
+import com.sss.monikaapps.common.theme.Spruce
 import com.sss.monikaapps.common.theme.TitlePopBold
 import com.sss.monikaapps.common.theme.TitlePopSemiBold
+import com.sss.monikaapps.common.theme.brownAccent
+import com.sss.monikaapps.common.theme.peachTint
+import com.sss.monikaapps.common.theme.warmBorder
 
 @Composable
 fun CardInfoSalesLocation(
@@ -52,10 +56,6 @@ fun CardInfoSalesLocation(
     onRefreshCoordinateClick: () -> Unit,
 ) {
     // Palet warna sesuai desain referensi
-    val peachTint = Color(0xFFF6EBE4)
-    val warmBorder = Color(0xFFD8CCC4)
-    val brownAccent = Color(0xFF8B4513)
-    val spruceGreen = Color(0xFF00603A)
 
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -139,7 +139,7 @@ fun CardInfoSalesLocation(
                 Row(
                     modifier = Modifier
                         .clip(CircleShape)
-                        .background(spruceGreen)
+                        .background(Spruce)
                         .clickable { onOpenMapsClick() }
                         .padding(horizontal = 12.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically

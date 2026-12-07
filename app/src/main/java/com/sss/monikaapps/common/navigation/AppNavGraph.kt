@@ -407,8 +407,16 @@ fun AppNavGraph(
             )
         }
 
-        composable(Routes.UPDATE_CUSTOMER) {
-            UpdateCustomerScreen()
+        composable(
+            route = Routes.UPDATE_CUSTOMER, // Pastikan rute sudah mengandung "/{idVisit}"
+            arguments = listOf(navArgument(ID_VISIT) { type = NavType.StringType })
+        ) { navBackStackEntry ->
+            val idVisit = navBackStackEntry.arguments?.getString(ID_VISIT).orEmpty()
+
+            UpdateCustomerScreen(
+                idVisit = idVisit,
+                onBackClick = { navController.popBackStack() }
+            )
         }
     }
 }

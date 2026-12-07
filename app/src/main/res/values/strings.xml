@@ -102,5 +102,11 @@
     <string name="text_status_payment">Status Pembayaran</string>
     <string name="text_status_verification">Verifikasi Data Nota</string>
     <string name="text_update_customer">Update Customer</string>
+    <string name="text_yes">Ya</string>
+    <string name="text_input_name_owner">Masukan nama pemilik toko</string>
+    <string name="text_input_phone_owner">Masukan nomor telephone pemilik</string>
+    <string name="text_input_nik_owner">Masukan NIK pemilik</string>
+    <string name="text_input_reason">"Masukan alasan perubahan "</string>
+    <string name="text_input_address">Masukan alamat outlet</string>
 
 </resources>

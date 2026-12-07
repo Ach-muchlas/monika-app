@@ -113,6 +113,7 @@ import com.sss.monikaapps.feature.result_download.domain.repository.BackupRemote
 import com.sss.monikaapps.feature.result_download.domain.repository.BackupRemoteRepositoryImpl
 import com.sss.monikaapps.feature.result_download.domain.usecase.SendEmailUseCase
 import com.sss.monikaapps.feature.result_download.presentation.ResultDownloadViewModel
+import com.sss.monikaapps.feature.update_customer.presentation.UpdateCustomerViewModel
 import com.sss.monikaapps.feature.update_data.presentation.UpdateDataViewModel
 import com.sss.monikaapps.feature.update_data_invoice.domain.repository.UpdateDataInvoiceRepository
 import com.sss.monikaapps.feature.update_data_invoice.domain.repository.UpdateDataInvoiceRepositoryImpl
@@ -164,6 +165,7 @@ object AppModule {
         single { get<AppDatabase>().activityDao() }
         single { get<AppDatabase>().invoiceDao() }
         single { get<AppDatabase>().bankReceiptDao() }
+        single { get<AppDatabase>().updateCustomerDao() }
     }
 
     val repositoryModule = module {
@@ -191,6 +193,7 @@ object AppModule {
         single<LocationRepository> { LocationRepositoryImpl(get()) }
         single<DeviceInfoRepository> { DeviceInfoRepositoryImpl(androidContext()) }
         single<MarketMapRepository> { MarketMapRepositoryImpl(get()) }
+
     }
 
     val network = module {
@@ -295,5 +298,6 @@ object AppModule {
         viewModel { UpdateDataViewModel(get()) }
         viewModel { UpdateDataInvoiceViewModel(get(), get()) }
         viewModel { MarketMapViewModel(get(), get()) }
+        viewModel { UpdateCustomerViewModel(get()) }
     }
 }

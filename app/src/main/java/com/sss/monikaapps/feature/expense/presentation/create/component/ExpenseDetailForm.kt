@@ -240,7 +240,7 @@ fun ExpenseDetailForm(
         CustomTextField(
             value = note, onValueChange = {
                 onNoteChange(it)
-            }, modifier = Modifier.height(80.dp), isMultiline = true, hint = "Masukan catatan"
+            }, isMultiline = true, hint = "Masukan catatan"
         )
 
         Spacer(Modifier.height(Dimens.MediumMargin))
